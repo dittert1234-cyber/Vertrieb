@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Vertriebsverwaltung</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">V</div><div><b>Vertrieb</b><small>TEAMVERWALTUNG</small></div></div>
+    <nav id="nav">
+      <button class="nav-link active" data-view="dashboard"><span>▦</span> Übersicht</button>
+      <button class="nav-link" data-view="people"><span>♙</span> Vertriebler</button>
+      <button class="nav-link" data-view="structure"><span>⌘</span> Mentorstruktur</button>
+      <button class="nav-link" data-view="commissions"><span>€</span> Provisionen</button>
+      <button class="nav-link" data-view="settings"><span>⚙</span> Einstellungen</button>
+    </nav>
+    <div class="sidebar-bottom"><span class="dot"></span> Lokale Speicherung aktiv</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">VERTRIEBSMANAGEMENT</div><h1 id="page-title">Übersicht</h1></div><div class="top-actions"><button class="btn ghost" id="exportBtn">↓ Export</button><button class="btn primary" id="addTopBtn">＋ Vertriebler hinzufügen</button></div></header>
+    <section id="view-dashboard" class="view active">
+      <div class="welcome"><div><div class="eyebrow light">DEIN VERTRIEB AUF EINEN BLICK</div><h2>Willkommen zurück.</h2><p>Behalte Team, Mentoren und offene Provisionen im Blick.</p></div><div class="welcome-icon">⌁</div></div>
+      <div class="stats">
+        <article class="stat"><span>Vertriebler gesamt</span><strong id="stat-people">0</strong><small>Erfasste Personen</small></article>
+        <article class="stat"><span>Mentoren</span><strong id="stat-mentors">0</strong><small>Mit eigener Teamstruktur</small></article>
+        <article class="stat"><span>Provision offen</span><strong id="stat-open">0,00 €</strong><small>Noch nicht ausgezahlt</small></article>
+        <article class="stat"><span>Provision ausgezahlt</span><strong id="stat-paid">0,00 €</strong><small>Als bezahlt markiert</small></article>
+      </div>
+      <div class="two-col">
+        <section class="panel"><div class="panel-head"><div><h3>Letzte Zugänge</h3><p>Zuletzt angelegte Vertriebler</p></div><button class="text-btn" data-goto="people">Alle anzeigen →</button></div><div id="recent-list" class="compact-list empty">Noch keine Personen erfasst.</div></section>
+        <section class="panel"><div class="panel-head"><div><h3>Provisionen im Überblick</h3><p>Nach Status aufgeteilt</p></div><span class="pill">Live-Berechnung</span></div><div class="bar-wrap"><div class="bar-label"><span>Offen</span><b id="bar-open-label">0 €</b></div><div class="bar"><i id="bar-open"></i></div><div class="bar-label"><span>Ausgezahlt</span><b id="bar-paid-label">0 €</b></div><div class="bar"><i id="bar-paid"></i></div></div><p class="hint">Provisionen werden aus den hinterlegten Regeln und den Teamzuordnungen berechnet.</p></section>
+      </div>
+      <section class="panel"><div class="panel-head"><div><h3>Offene Provisionen</h3><p>Die nächsten zu prüfenden Auszahlungen</p></div><button class="text-btn" data-goto="commissions">Zur Abrechnung →</button></div><div id="dashboard-open" class="table-wrap"></div></section>
+    </section>
+    <section id="view-people" class="view">
+      <div class="toolbar"><div class="search"><span>⌕</span><input id="people-search" placeholder="Name oder Mentor suchen …"></div><button class="btn primary" id="addPersonBtn">＋ Person anlegen</button></div>
+      <section class="panel"><div class="panel-head"><div><h3>Vertrieblerliste</h3><p>Alle Personen und ihre Zuordnung</p></div><span id="people-count" class="pill">0 Personen</span></div><div id="people-table" class="table-wrap"></div></section>
+    </section>
+    <section id="view-structure" class="view">
+      <section class="panel"><div class="panel-head"><div><h3>Mentorstruktur</h3><p>Wer hat wen angeworben? Auswahl nach Mentor.</p></div><select id="mentor-filter" class="select"><option value="">Alle Mentoren</option></select></div><div id="tree" class="tree"></div></section>
+    </section>
+    <section id="view-commissions" class="view">
+      <div class="stats small-stats"><article class="stat"><span>Gesamt offen</span><strong id="comm-open">0,00 €</strong></article><article class="stat"><span>Gesamt ausgezahlt</span><strong id="comm-paid">0,00 €</strong></article><article class="stat"><span>Provisionen gesamt</span><strong id="comm-total">0,00 €</strong></article></div>
+      <section class="panel"><div class="panel-head"><div><h3>Provisionsabrechnung</h3><p>Einzelpositionen mit Zahlungsstatus</p></div><button class="btn ghost" id="printBtn">Drucken / PDF</button></div><div id="commission-table" class="table-wrap"></div></section>
+    </section>
+    <section id="view-settings" class="view">
+      <div class="settings-grid">
+        <section class="panel"><div class="panel-head"><div><h3>Provisionswerte</h3><p>Beträge aus dem Excel-Blatt „Variable Werte“</p></div></div>
+          <form id="settings-form" class="form-grid">
+            <label>Anwerberprovision (€)<input type="number" min="0" step="0.01" id="rate-recruit" required></label>
+            <label>Differenzprovision (€)<input type="number" min="0" step="0.01" id="rate-diff" required></label>
+            <label>Eigene Provision (€)<input type="number" min="0" step="0.01" id="rate-own" required></label>
+            <div class="form-actions"><button class="btn primary">Werte speichern</button></div>
+          </form>
+        </section>
+        <section class="panel"><div class="panel-head"><div><h3>Datensicherung</h3><p>Deine Daten liegen aktuell in diesem Browser.</p></div></div>
+          <div class="backup-actions"><button class="btn ghost" id="backupBtn">JSON-Backup herunterladen</button><label class="btn ghost file-btn">Backup einspielen<input type="file" id="restoreInput" accept=".json,application/json"></label><button class="btn danger-outline" id="resetBtn">Alle Daten löschen</button></div>
+          <p class="hint warning">Wichtig: Diese Version synchronisiert noch nicht zwischen Geräten. Für gemeinsame Nutzung auf mehreren Geräten muss später eine Datenbank (z. B. Supabase) angebunden werden.</p>
+        </section>
+        <section class="panel wide"><div class="panel-head"><div><h3>Berechnungsregeln aus deiner Excel-Datei</h3><p>Übernommen und für die Web-App nachvollziehbar dargestellt.</p></div></div>
+          <ul class="rules"><li>Eine Person gilt als Mentor, wenn sie in der Mentorübersicht als Spaltenkopf geführt wird.</li><li>Ein Vertriebler hat Mentorstatus, wenn sein Anwerber als Mentor geführt wird.</li><li>Die Onboarding-Stufe wird 2, sobald die Person mindestens zwei Personen angeworben hat; sonst Stufe 1.</li><li>Onboarding = „Ja“, wenn Stufe Onboarding 2 und Anwerbungen 2 erreicht sind.</li><li>Die Excel-Formel ordnet bei Mentorübersicht = Ja 600 € Differenzprovision und 400 € Provision für den zukünftigen Vertriebler zu.</li><li>500 € eigene Provision entstehen, wenn „Anwerbung für Mentor selbst“ = Ja und der Anwerber Mentor ist.</li></ul>
+          <p class="hint warning">Hinweis zur Abweichung: In der Excel-Datei war „Überweisung getätigt“ teilweise automatisch aus dem Mentorstatus abgeleitet. Hier wird der Zahlungsstatus bewusst manuell gesetzt, damit eine Provision nicht fälschlich als bezahlt gilt. Die Spalte „Auszahlung fällig ab“ war in den vorhandenen Daten nicht mit einer eindeutigen Berechnungsformel belegt.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="modal-backdrop" id="person-modal" hidden>
+ <form class="modal" id="person-form">
+  <div class="modal-head"><div><div class="eyebrow">TEAMDATEN</div><h2 id="modal-title">Vertriebler anlegen</h2></div><button type="button" class="icon-btn" id="closeModal">×</button></div>
+  <input type="hidden" id="person-id">
+  <div class="form-grid">
+   <label class="full">Vorname / Name<input id="person-name" required maxlength="100" placeholder="z. B. Max Mustermann"></label>
+   <label>Angeworben von<select id="person-referrer"><option value="">— Kein Anwerber —</option></select></label>
+   <label>Datum der Anwerbung<input type="date" id="person-date"></label>
+   <label class="full check-label"><input type="checkbox" id="person-for-mentor"> Anwerbung für Mentor selbst</label>
+   <label class="full check-label"><input type="checkbox" id="person-is-mentor"> Als Mentor in der Mentorübersicht führen</label>
+   <label class="full">Notiz (optional)<input id="person-note" maxlength="250" placeholder="Interne Notiz"></label>
+  </div>
+  <div class="modal-actions"><button type="button" class="btn ghost" id="cancelModal">Abbrechen</button><button class="btn primary">Speichern</button></div>
+  <p class="form-error" id="person-error"></p>
+ </form>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
